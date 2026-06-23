@@ -38,8 +38,24 @@ class EmployeeService
             });
         }
 
+        $allowedSortColumns = [
+            'id',
+            'employee_code',
+            'name',
+            'email',
+            'position',
+        ];
+
         $sortBy = $filters['sort_by'] ?? 'id';
         $sortOrder = $filters['sort_order'] ?? 'asc';
+
+        if (!in_array($sortBy, $allowedSortColumns, true)) {
+            $sortBy = 'id';
+        }
+
+        if (!in_array($sortOrder, ['asc', 'desc'], true)) {
+            $sortOrder = 'asc';
+        }
 
         $query->orderBy($sortBy, $sortOrder);
 
